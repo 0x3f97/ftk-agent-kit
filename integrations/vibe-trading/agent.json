@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ftk": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/ftk-mcp-lite", "ftk-mcp-lite"],
+      "env": { "FTK_SRC": "vibe" },
+      "toolTimeout": 60,
+      "enabledTools": ["ftk_btc_edge", "ftk_polymarket_pnl", "ftk_funding_board"]
+    }
+  }
+}

@@ -147,4 +147,5 @@ uv run pytest                    # no network, no real money
 | `examples/btc_edge_agent.py` | example agent |
 | `tests/` | tests, local stand-in API, offline facilitator |
 | `pyproject.toml`, `uv.lock` | dependencies: `mcp`, `httpx`, `x402[evm]` (dev: `pytest`, `fastapi`, `uvicorn`, `x402[fastapi]`) |
+| `integrations/` | `ftk-mcp-lite`: three free-by-default tools with paste-ready configs for Vibe-Trading and Condor ([README](integrations/README.md)) |
 | `LICENSE` | MIT |

@@ -1,0 +1,123 @@
+# Condor's .mcp.json with the ftk entry merged in (a scratch copy; this checkout's path shown as /path/to/ftk-mcp-lite)
+{
+  "mcpServers": {
+    "mcp-hummingbot": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "-m",
+        "mcp_servers.hummingbot_api"
+      ],
+      "env": {}
+    },
+    "condor": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "-m",
+        "mcp_servers.condor"
+      ],
+      "env": {}
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "env": {}
+    },
+    "ftk": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/ftk-mcp-lite",
+        "ftk-mcp-lite"
+      ],
+      "env": {
+        "FTK_SRC": "condor"
+      }
+    }
+  }
+}
+# tools Condor's agent would see from server 'ftk': ftk_btc_edge, ftk_polymarket_pnl, ftk_funding_board
+# ftk_funding_board(limit=3) ->
+{
+  "mode": "free",
+  "source": "condor",
+  "status": 200,
+  "paid": false,
+  "free_tier": true,
+  "free_remaining_today": 97,
+  "as_of": "1796197964",
+  "age_seconds": "940",
+  "rows": [
+    {
+      "sym": "EVAA",
+      "short": "aster",
+      "long": "gate",
+      "apr_now": 5.1735246,
+      "apr_24h": 2.9462806204662026,
+      "apr_7d": 4.469631236926299,
+      "entry_bp": 134.51508549547685,
+      "cost_bp": 17.0,
+      "vol24": 24622307.41,
+      "oi": 30935296.9696,
+      "cap": 246223.0741,
+      "usd_day": 1987.5130726916268,
+      "n_venues": 7,
+      "short_fr": 3.5350761,
+      "long_fr": -1.6384485000000002,
+      "ref_hi": "aster",
+      "ref_lo": "gate",
+      "apr_all": 5.1735246
+    },
+    {
+      "sym": "EUL",
+      "short": "mexc",
+      "long": "aster",
+      "apr_now": 21.5910786,
+      "apr_24h": 39.250129322163424,
+      "apr_7d": 58.12547114666985,
+      "entry_bp": -4.384811014647161,
+      "cost_bp": 11.0,
+      "vol24": 1053254.86,
+      "oi": 0.0,
+      "cap": 10532.548600000002,
+      "usd_day": 1132.6134099780038,
+      "n_venues": 6,
+      "short_fr": -3.062715,
+      "long_fr": -24.6537936,
+      "ref_hi": "mexc",
+      "ref_lo": "aster",
+      "apr_all": 21.5910786
+    },
+    {
+      "sym": "ACE",
+      "short": "mexc",
+      "long": "bitget",
+      "apr_now": 16.20162,
+      "apr_24h": 23.459744977535657,
+      "apr_7d": 26.161642820281582,
+      "entry_bp": 53.50772889417321,
+      "cost_bp": 15.999999999999998,
+      "vol24": 1118349.620654,
+      "oi": 1658441.715000001,
+      "cap": 11183.49620654,
+      "usd_day": 718.7999149662078,
+      "n_venues": 6,
+      "short_fr": -2.10678,
+      "long_fr": -18.3084,
+      "ref_hi": "mexc",
+      "ref_lo": "bitget",
+      "apr_all": 16.20162
+    }
+  ],
+  "pricing": "Full data (every symbol, live (about 1 min old)): $0.01 per call via x402 (USDC on Base, no account; set FTK_BUYER_PRIVATE_KEY and mode='paid') or monthly key $29 per 30 days for the first 10 subscribers, then $49 (set FTK_API_KEY). Details: https://api.ftkai.io/llms.txt"
+}

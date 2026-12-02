@@ -1,0 +1,101 @@
+# $VIBE_TRADING_HOME/agent.json (this checkout's path shown as /path/to/ftk-mcp-lite)
+{
+  "mcpServers": {
+    "ftk": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/ftk-mcp-lite",
+        "ftk-mcp-lite"
+      ],
+      "env": {
+        "FTK_SRC": "vibe"
+      },
+      "toolTimeout": 60,
+      "enabledTools": [
+        "ftk_btc_edge",
+        "ftk_polymarket_pnl",
+        "ftk_funding_board"
+      ]
+    }
+  }
+}
+# tools registered for the Vibe-Trading agent: mcp_ftk_ftk_btc_edge, mcp_ftk_ftk_polymarket_pnl, mcp_ftk_ftk_funding_board
+# mcp_ftk_ftk_btc_edge() -> wrapper status ok; tool result (rows cut to 2, long text cut):
+{
+  "mode": "free",
+  "source": "vibe",
+  "status": 200,
+  "paid": false,
+  "free_tier": true,
+  "free_remaining_today": 16,
+  "as_of": "1796198413",
+  "age_seconds": "489",
+  "rows": {
+    "measured_at": 1796198413,
+    "age_seconds": 489,
+    "generated_at": 1796198902,
+    "tier": null,
+    "tiers_available": [
+      400,
+      1500,
+      5000
+    ],
+    "filters": {
+      "min_edge": null,
+      "kind": null,
+      "min_hours": 6.0
+    },
+    "n_markets": 259,
+    "n_returned": 5,
+    "method": "p_model is our own number: the risk-neutral probability of the market's outcome implied by listed BTC option prices (an ...",
+    "data_note": "Derived values only: no option quotes, implied volatilities or index prices are included. Polymarket prices from Polymar...",
+    "rows": [
+      {
+        "market_id": "7350040",
+        "condition_id": "0xccb986761ec8b018a138c6a86f7572e6a961fe2d2ac1ae4c02545af1f14d2f41",
+        "event": "bitcoin-price-on-december-2-2026",
+        "question": "Will the price of Bitcoin be less than $50,000 on December 2?",
+        "kind": "terminal_range",
+        "strike": [
+          null,
+          50000.0
+        ],
+        "end": "2026-12-02T17:00:00Z",
+        "hours_to_end": 8.86,
+        "p_model": 0.0,
+        "pm_bid": null,
+        "pm_ask": 0.001,
+        "pm_mid": null,
+        "no_bid": 0.999,
+        "no_ask": null
+      },
+      {
+        "market_id": "7350043",
+        "condition_id": "0x4502fa7668869af9d78c089269f42b91904166239ce1de41d819083f3013f6df",
+        "event": "bitcoin-price-on-december-2-2026",
+        "question": "Will the price of Bitcoin be between $50,000 and $52,000 on December 2?",
+        "kind": "terminal_range",
+        "strike": [
+          50000.0,
+          52000.0
+        ],
+        "end": "2026-12-02T17:00:00Z",
+        "hours_to_end": 8.86,
+        "p_model": 0.0,
+        "pm_bid": null,
+        "pm_ask": 0.002,
+        "pm_mid": null,
+        "no_bid": 0.998,
+        "no_ask": null
+      },
+      "... 3 more"
+    ],
+    "free_tier": true,
+    "what": "the 5 nearest-expiry markets with p_model and Polymarket bid/ask/mid; no fill costs, no edge after fees, no sizes",
+    "daily_limit_per_ip": 20,
+    "full_data": "call without ?free=1 and pay per call (x402), or use a monthly-plan key; see /llms.txt"
+  },
+  "pricing": "Full data (every open market with fill costs for 400/1500/5000 USDC and edge after fees): $0.50 per call via x402 (USDC on Base, no account; set FTK_BUYER_PRIVATE_KEY and mode='paid') or monthly key $29 per 30 days for the first 10 subscribers, then $49 (set FTK_API_KEY). Details: https://api.ftkai.io/llms.txt"
+}

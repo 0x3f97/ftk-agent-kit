@@ -1,0 +1,33 @@
+[project]
+name = "ftk-mcp-lite"
+version = "0.1.0"
+description = "Three FTK data tools (Polymarket BTC edge vs options, Polymarket wallet true PnL and leaderboard, cross-venue funding board) as an MCP server for Vibe-Trading, Condor and other trading agents; free tier by default"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    # the FTK agent kit: HTTP, x402 payment, price cap (pinned to a public commit)
+    "ftk-mcp @ git+https://github.com/0x3f97/ftk-agent-kit@33bb936f8bea595f07a72188836a7faaaaec6448",
+    "mcp>=1.30.0,<2",
+    "httpx>=0.28.1",
+]
+
+[project.scripts]
+ftk-mcp-lite = "ftk_mcp_lite.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ftk_mcp_lite"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyyaml>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
