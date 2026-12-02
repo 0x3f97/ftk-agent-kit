@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ftkai/ftk-mcp",
+  "title": "FTK market data",
+  "description": "Polymarket wallet PnL, BTC-market edge vs options, perp funding and spreads; pay per call via x402",
+  "version": "0.1.0",
+  "websiteUrl": "https://ftkai.io",
+  "repository": {
+    "url": "https://github.com/0x3f97/ftk-agent-kit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "ftk-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FTK_BUYER_PRIVATE_KEY",
+          "description": "Key of a dedicated low-balance wallet with a little USDC on Base, used to sign x402 payments. Without it paid tools only return the price quote.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FTK_MAX_PRICE_USD",
+          "description": "Refuse to sign any single payment above this (USD).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "0.50"
+        },
+        {
+          "name": "FTK_API_KEY",
+          "description": "Optional monthly-plan API key; sent as x-api-key instead of paying per call.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FTK_EXPECTED_PAY_TO",
+          "description": "Optional: refuse to pay any recipient address other than this one.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "FTK_API_BASE",
+          "description": "API origin.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://api.ftkai.io"
+        }
+      ]
+    }
+  ]
+}

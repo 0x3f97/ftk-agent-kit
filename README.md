@@ -1,5 +1,7 @@
 # FTK agent kit
 
+<!-- mcp-name: com.ftkai/ftk-mcp -->
+
 Prediction-market and crypto-derivatives data for trading agents, paid per call in USDC with
 [x402](https://x402.org) - no account, no API key, no subscription. This kit is everything an agent
 needs to call the [FTK market data API](https://api.ftkai.io/llms.txt):
@@ -17,7 +19,8 @@ cross-venue perpetual-futures funding and spreads.
 
 Polymarket data is for individual traders and individual developers only; it is not sold to funds, market makers,
 fintech companies or data vendors. FTK is not affiliated with Polymarket or Deribit and uses only official public APIs.
-MIT licence (see `LICENSE`). Status: not yet published to PyPI or an MCP registry; install from source.
+MIT licence (see `LICENSE`). Source: <https://github.com/0x3f97/ftk-agent-kit>. Not on PyPI yet; install from
+that repository as below.
 
 ## Quick start (about 3 minutes)
 

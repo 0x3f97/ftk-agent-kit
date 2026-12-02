@@ -1,0 +1,29 @@
+# Smithery config (stdio). Smithery's docs pages were offline on 2026-12-02 (it is now part of Arcade and keeps a
+# public registry), so this follows the last published smithery.yaml format: startCommand type stdio.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      maxPriceUsd:
+        type: string
+        default: "0.50"
+        description: Refuse to sign any single x402 payment above this (USD).
+      buyerPrivateKey:
+        type: string
+        description: Key of a dedicated low-balance wallet with a little USDC on Base. Without it paid tools only return the price quote.
+      apiKey:
+        type: string
+        description: Optional monthly-plan API key (sent as x-api-key; no payment is signed).
+  commandFunction: |-
+    (config) => ({
+      command: "uv",
+      args: ["run", "ftk-mcp"],
+      env: Object.fromEntries(Object.entries({
+        FTK_MAX_PRICE_USD: config.maxPriceUsd || "0.50",
+        FTK_BUYER_PRIVATE_KEY: config.buyerPrivateKey,
+        FTK_API_KEY: config.apiKey,
+      }).filter(([, v]) => v))
+    })
+  exampleConfig:
+    maxPriceUsd: "0.50"
